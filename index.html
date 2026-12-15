@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magical Spell Generator</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #cd95f2;
+        padding: 30px;
+      }
+
+      h1 {
+        color: #76eca1;
+      }
+
+      #spellArea {
+        background-color: #64b9db;
+        padding: 25px;
+        margin: 20px auto;
+        max-width: 500px;
+        min-height: 30px;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      button {
+        padding: 12px 20px;
+        margin: 8px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      #generateButton {
+        background-color: #9d4edd;
+        color: white;
+      }
+
+      #resetButton {
+        background-color: #ff6b6b;
+        color: white;
+      }
+
+      button:hover {
+        opacity: 0.8;
+      }
+
+      ul {
+        display: inline-block;
+        text-align: left;
+        line-height: 1.8;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Welcome to the Magical Spell Generator</h1>
+
+    <div id="spellArea"></div>
+
+    <button id="generateButton">Generate Spell</button>
+    <button id="resetButton">Reset</button>
+
+    <ul id="ingredientList">
+      <li>Dragon Scale</li>
+      <li>Phoenix Feather</li>
+      <li>Unicorn Horn</li>
+    </ul>
+
+    <script>
+      const generateButton = document.getElementById("generateButton");
+      const resetButton = document.getElementById("resetButton");
+      const spellArea = document.getElementById("spellArea");
+      const ingredientList = document.getElementById("ingredientList");
+
+      const ingredients = ingredientList.getElementsByTagName("li");
+
+      const defaultBackgroundColor = "#f3e8ff";
+
+      let countdownTimer = null;
+
+      function generateRandomColor() {
+        const red = Math.floor(Math.random() * 256);
+        const green = Math.floor(Math.random() * 256);
+        const blue = Math.floor(Math.random() * 256);
+
+        return `rgb(${red}, ${green}, ${blue})`;
+      }
+
+      function generateSpell() {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+
+        const randomIndex = Math.floor(Math.random() * ingredients.length);
+
+        const selectedIngredient = ingredients[randomIndex].textContent;
+
+        spellArea.style.backgroundColor = generateRandomColor();
+
+        let countdown = 3;
+
+        spellArea.textContent = `Magic begins in ${countdown}...`;
+
+        countdownTimer = setInterval(function () {
+          countdown--;
+
+          if (countdown > 0) {
+            spellArea.textContent = `Magic begins in ${countdown}...`;
+          } else {
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+
+            spellArea.textContent = `Your magical spell contains: ${selectedIngredient}`;
+          }
+        }, 1000);
+      }
+
+      generateButton.addEventListener("click", generateSpell);
+
+      resetButton.addEventListener("click", function () {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+
+        spellArea.textContent = "";
+
+        spellArea.style.backgroundColor = defaultBackgroundColor;
+      });
+    </script>
+  </body>
+</html>
